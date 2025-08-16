@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recipe Book</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>🍽 Recipe Book</h1>
+    <div class="header-actions">
+      <input id="searchInput" type="search" placeholder="Search recipes or ingredients..." aria-label="Search recipes" />
+      <button id="showAddBtn" class="btn">+ Add Recipe</button>
+      <button id="showFavBtn" class="btn outline">Favorites</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="recipesSection">
+      <div class="controls">
+        <label>
+          Sort:
+          <select id="sortSelect">
+            <option value="newest">Newest</option>
+            <option value="alpha">A → Z</option>
+            <option value="alpha-rev">Z → A</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="recipesGrid" class="grid" aria-live="polite">
+        <!-- Recipe cards inserted here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Recipe Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div id="addPanel" class="panel hidden" aria-hidden="true">
+    <div class="panel-content">
+      <button id="closeAdd" class="modal-close" aria-label="Close">✕</button>
+      <h2>Add New Recipe</h2>
+      <form id="addForm">
+        <label>Title<input name="title" required /></label>
+        <label>Ingredients (comma separated)
+          <textarea name="ingredients" rows="3" placeholder="e.g. eggs, milk, flour" required></textarea>
+        </label>
+        <label>Instructions
+          <textarea name="instructions" rows="6" placeholder="Step-by-step instructions" required></textarea>
+        </label>
+        <label>Time (minutes)<input name="time" type="number" min="1" required /></label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Save Recipe</button>
+          <button type="button" id="cancelAdd" class="btn outline">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Favorites Panel -->
+  <div id="favPanel" class="panel hidden" aria-hidden="true">
+    <div class="panel-content">
+      <button id="closeFav" class="modal-close" aria-label="Close">✕</button>
+      <h2>Favorites</h2>
+      <div id="favList"></div>
+      <div class="form-actions" style="margin-top:1rem;">
+        <button id="exportFav" class="btn">Export JSON</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none;" />
+        <button id="importFav" class="btn outline">Import</button>
+        <button id="clearFavs" class="btn warn">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <small>Built with ❤️ — offline-first (localStorage)</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
